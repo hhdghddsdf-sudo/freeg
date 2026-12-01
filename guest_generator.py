@@ -2,7 +2,7 @@
 """
 RG BR RANK GLORY — Non-Active & Fast Guest Account Generator
 Integrated from Guest Generator reference for RG Web System.
-Default: 4 accounts, RIFAT prefix, Non-Active mode.
+Default: 4 accounts, ASIF prefix, Non-Active mode.
 """
 
 import hmac
@@ -61,8 +61,8 @@ class Config:
     }
 
     BRAND = "RG"
-    PASSWORD_PREFIX = "RIFAT"
-    NICK_PREFIX = "RIFAT"
+    PASSWORD_PREFIX = "ASIF"
+    NICK_PREFIX = "ASIF"
 
 
 # Regional IP pools for authentic MajorLogin registration
@@ -242,8 +242,8 @@ def _save_device_entry(uid_key: str, device_id: str, client_ip: str, dev_tuple: 
         pass
 
 
-def generate_random_name(prefix: str = "RIFAT") -> str:
-    clean_pfx = (prefix or "RIFAT").strip().rstrip("_")
+def generate_random_name(prefix: str = "ASIF") -> str:
+    clean_pfx = (prefix or "ASIF").strip().rstrip("_")
     sup = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
     suffix = "".join([str(__import__("random").randint(0,9)) for _ in range(7)]).translate(sup)
     return f"{clean_pfx}{suffix}"
@@ -649,7 +649,7 @@ class AccountGenerator:
     def create_one(
         cls,
         region: str = "BD",
-        prefix: str = "RIFAT",
+        prefix: str = "ASIF",
         session: Optional[requests.Session] = None,
         custom_password: Optional[str] = None,
         output_filename: Optional[str] = None,
@@ -887,12 +887,12 @@ class AccountGenerator:
         cls,
         count: int = 4,
         region: str = "BD",
-        prefix: str = "RIFAT",
+        prefix: str = "ASIF",
         active_mode: bool = True,
         callback=None,
     ) -> List[Dict[str, Any]]:
         """
-        Generate multiple accounts (Default: 4 accounts, RIFAT prefix, Active mode).
+        Generate multiple accounts (Default: 4 accounts, ASIF prefix, Active mode).
         """
         results: List[Dict[str, Any]] = []
         if callback:
@@ -927,7 +927,7 @@ if __name__ == "__main__":
     print("=" * 60)
     def _print_cb(msg):
         print(f"[*] {msg}")
-    res = AccountGenerator.generate_batch(count=4, region="BD", prefix="RIFAT", callback=_print_cb)
+    res = AccountGenerator.generate_batch(count=4, region="BD", prefix="ASIF", callback=_print_cb)
     print(f"\nCompleted! Generated {len(res)} accounts.")
     for r in res:
         print(f"UID: {r['uid']} | Password: {r['password']} | Name: {r['name']}")
