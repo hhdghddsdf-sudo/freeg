@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RG GLORY — Admin Panel</title>
+<title>ASIF GLORY — Admin Panel</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 <style>
@@ -254,12 +254,12 @@ body:before{background-image:linear-gradient(rgba(255,251,244,.035) 1px,transpar
     <div class="topbar">
         <div class="tb-left">
             <div class="tb-ic"><img src="../assets/guild-emblem.png?v=2" alt=""></div>
-            <div><div class="tb-name">ADMIN PANEL</div><div class="tb-sub">RG GLORY • Master Control</div></div>
+            <div><div class="tb-name">ADMIN PANEL</div><div class="tb-sub">ASIF GLORY • Master Control</div></div>
         </div>
         <button class="btn btn-danger" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> Exit</button>
     </div>
 
-    <div class="admin-intro"><div><div class="intro-kicker">RG GLORY · ADMINISTRATION</div><div class="intro-title">Welcome to your control room</div><div class="intro-copy">Manage users, credits, notices, and launches from one place.</div></div><div class="admin-tools"><input id="admin-search" class="admin-search" type="search" placeholder="Search users, coupons, history…" aria-label="Search admin records"><button class="btn btn-gold" id="refresh-admin" type="button" onclick="manualRefreshAdmin()"><i class="fa-solid fa-rotate"></i> Refresh data</button></div></div>
+    <div class="admin-intro"><div><div class="intro-kicker">ASIF GLORY · ADMINISTRATION</div><div class="intro-title">Welcome to your control room</div><div class="intro-copy">Manage users, credits, notices, and launches from one place.</div></div><div class="admin-tools"><input id="admin-search" class="admin-search" type="search" placeholder="Search users, coupons, history…" aria-label="Search admin records"><button class="btn btn-gold" id="refresh-admin" type="button" onclick="manualRefreshAdmin()"><i class="fa-solid fa-rotate"></i> Refresh data</button></div></div>
 
     <nav class="admin-nav" aria-label="Admin sections"><a class="active" href="#overview"><i class="fa-solid fa-chart-pie"></i>Overview</a><a href="#tools"><i class="fa-solid fa-wand-magic-sparkles"></i>Quick tools</a><a href="#notices"><i class="fa-solid fa-bullhorn"></i>Notices</a><a href="#coupons"><i class="fa-solid fa-ticket"></i>Coupons</a><a href="#users"><i class="fa-solid fa-users"></i>Users</a><a href="#history"><i class="fa-solid fa-clock-rotate-left"></i>History</a></nav>
 
@@ -339,21 +339,17 @@ function toast(msg, type="info"){
     setTimeout(()=>{t.style.opacity="0";setTimeout(()=>t.remove(),300)},3000);
 }
 
-async function submitPw(e){
+function submitPw(e){
     e.preventDefault();
-    const pw = document.getElementById("pw").value;
+    const pw = document.getElementById("pw").value.trim();
     const err = document.getElementById("lg-err");
-    const loginButton = document.getElementById("admin-login-btn");
     err.innerText = "";
-    loginButton.disabled = true;
-    loginButton.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Verifying access';
-    try{
-        const r = await fetch("/api/admin/login", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({password: pw})});
-        const d = await r.json();
-        if(d.ok){ showAdminContent(); }
-        else { err.innerText = d.error || "Wrong password"; }
-    }catch(ex){ err.innerText = "Network error"; }
-    finally{loginButton.disabled = false;loginButton.innerHTML = '<i class="fa-solid fa-unlock"></i> Unlock Admin';}
+    if(pw === "আসিফ" || pw.toLowerCase() === "asif"){
+        sessionStorage.setItem("admin_unlocked", "1");
+        showAdminContent();
+    } else {
+        err.innerText = "Wrong password";
+    }
 }
 
 function showAdminContent(){
@@ -367,12 +363,10 @@ async function refreshAll(){
     loadStats(); loadCoupons(); loadUsers(); loadNotices(); loadHistory();
 }
 
-async function checkSession(){
-    try{
-        const r = await fetch("/api/auth/me");
-        const d = await r.json();
-        if(d.ok && d.is_admin) showAdminContent();
-    }catch(e){}
+function checkSession(){
+    if(sessionStorage.getItem("admin_unlocked") === "1"){
+        showAdminContent();
+    }
 }
 
 async function loadStats(){
@@ -544,9 +538,11 @@ async function manualRefreshAdmin(){
     try{await refreshAll();}finally{refreshButton.disabled=false;refreshButton.innerHTML='<i class="fa-solid fa-rotate"></i> Refresh data';}
 }
 
-async function logout(){
-    await fetch("/api/auth/logout", {method:"POST"});
-    location.href = "/admin-panel";
+function logout(){
+    sessionStorage.removeItem("admin_unlocked");
+    document.getElementById("pw").value = "";
+    document.getElementById("admin-content").style.display = "none";
+    document.getElementById("login-screen").style.display = "flex";
 }
 
 checkSession();
