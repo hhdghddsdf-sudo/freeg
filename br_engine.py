@@ -3277,8 +3277,8 @@ FALLBACK_PASSWORD = ""
 
 # =========================== SQUAD CONFIG ===========================
 TEAM_MODE               = True
-TEAM_SIZE               = 4          # total squad (bots + captain)
-TEAM_BOTS               = 4          #  menu se set: normal=4, captain-mode=3
+TEAM_SIZE               = 3          # total squad (bots + captain)
+TEAM_BOTS               = 3          #  menu se set: normal=4, captain-mode=3
 USER_GAME_UID           = ""         #  menu se set (option 1)
 CLAN_ID                 = ""         #  menu se clan UID
 CLAN_STATE_FILE         = "clan_state.json"
