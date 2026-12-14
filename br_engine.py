@@ -3226,7 +3226,7 @@ START_MATCH_INTERVAL    = 0.05
 NEW_MATCH_DELAY         = 0.05     # fast reconnect -> next match
 MAX_CONCURRENT_MATCHES  = 90       # 90 concurrent matches cap
 MAX_MATCH_DURATION      = 1500     # 25m max safety cap per UDP match
-MATCH_IDLE_TIMEOUT      = 20.0     # fast UDP finish -> Glory +18
+MATCH_IDLE_TIMEOUT      = 600.0   # fast UDP finish -> Glory +18
 EXP_REFRESH_INTERVAL    = 30.0
 EXP_REFRESH_AFTER_MATCH_DELAY = 4.0
 MAX_CONSECUTIVE_PARSE_FAILURES = 5
@@ -3251,12 +3251,12 @@ BYPASS_PACKET_JITTER  = True
 BYPASS_HELLO_DELAY    = True
 BYPASS_KA_JITTER      = True
 
-ENABLE_SPEED_MOVEMENT       = False   # fake movement band - anti-AFK fire chalu hai
+ENABLE_SPEED_MOVEMENT       = True   # fake movement band - anti-AFK fire chalu hai
 MOVEMENT_SPEED_MIN          = 1.0
 MOVEMENT_SPEED_MAX          = 1.4
 MOVEMENT_PATTERN            = "circle"
-MOVEMENT_TICK_MS            = 240
-MOVEMENT_RADIUS             = 180
+MOVEMENT_TICK_MS            = 500
+MOVEMENT_RADIUS             = 80
 MOVEMENT_UPDATE_SPEED_EVERY = 4.0
 MOVEMENT_STATE_IDLE_CHANCE   = 0.10
 MOVEMENT_STATE_WALK_CHANCE   = 0.28
@@ -3267,8 +3267,8 @@ MOVEMENT_STATE_CROUCH_CHANCE = 0.06
 MOVEMENT_STATE_PRONE_CHANCE  = 0.06
 
 ENABLE_HTTP_PING = True
-PING_INTERVAL    = 20.0
-PING_TIMEOUT     = 8.0
+PING_INTERVAL    = 15.0
+PING_TIMEOUT     = 10.0
 PING_URL         = "https://loginbp.ppmainecoonghj.com/Ping"
 PING_REAL_IP     = "103.109.214.211"
 
