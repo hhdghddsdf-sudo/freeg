@@ -62,8 +62,8 @@ from Crypto.Util.Padding import pad, unpad
 import httpx
 from protobuf_decoder.protobuf_decoder import Parser
 
-import JXEFFF_pb2
-import ASIFTeam_pb2
+import JXEFF_pb2
+import JXETeam_pb2
 import thunderFF_pb2
 import StartMatch_pb2
 import reqClan_pb2
@@ -1192,7 +1192,7 @@ BR_HEX = (
 async def start_game_battle_royale(region: str, client_version: str, writer: asyncio.StreamWriter, key: bytes, iv: bytes):
     packet = bytes.fromhex(BR_HEX)
     try:
-        proto = JXEFFF_pb2.StartMatch()
+        proto = ASIFFF_pb2.StartMatch()
         proto.ParseFromString(packet)
         if hasattr(proto, "main") and hasattr(proto.main, "region_list") and len(proto.main.region_list) > 0:
             proto.main.region_list[0].region = region

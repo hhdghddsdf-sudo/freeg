@@ -4634,167 +4634,156 @@ def _pb_encode_ordered(fields: Dict[int, Any]) -> bytes:
 def _get_fast_time_str():
     return datetime.now(_tz.utc).strftime("%Y-%m-%d %H:%M:%S")
 
-_NEW_DEVICE_NAMES = [
-    "samsung SM-S918B",
-    "samsung SM-S908B",
-    "OnePlus CPH2449",
-    "Xiaomi 2210132G",
-    "Google Pixel 7 Pro",
-    "Nothing A065",
-]
+def _random_ip(region="BD"):
+    if str(region).upper() in ("IND", "IN"):
+        return f"{random.choice((27, 49, 106, 117))}.{random.randint(1, 250)}.{random.randint(1, 250)}.{random.randint(2, 250)}"
+    return f"{random.choice((37, 59, 103, 114))}.{random.randint(1, 250)}.{random.randint(1, 250)}.{random.randint(2, 250)}"
 
-_NEW_ANDROID_OS = [
-    "Android OS 11 / API-30 (RP1A.200720.012)",
-    "Android OS 12 / API-31 (SP1A.210812.016)",
-    "Android OS 13 / API-33 (TP1A.220624.014)",
-    "Android OS 14 / API-34 (UP1A.231005.007)",
-    "Android OS 15 / API-35 (AP3A.240905.015.A2)",
-]
-
-def _build_ariyan_login_dict(access_token, open_id, ts_str, rand_ad_id, rand_ip,
-                             region="BD", client_ver=None):
+def _build_real_login_fields(access_token, open_id, platform, client_version, dev=None, lang_code="en", region="BD") -> Dict[int, Any]:
+    ts_str = _get_fast_time_str()
     reg = str(region or "BD").upper()
-    chosen_device = random.choice(_NEW_DEVICE_NAMES)
-    chosen_os = random.choice(_NEW_ANDROID_OS)
-    ARIYAN_A9X = {}
 
     if reg in ("IND", "IN"):
-        ARIYAN_A9X[3] = ts_str
-        ARIYAN_A9X[4] = "free fire"
-        ARIYAN_A9X[5] = 1
-        ARIYAN_A9X[7] = str(client_ver or "1.134.21")
-        ARIYAN_A9X[8] = chosen_os
-        ARIYAN_A9X[9] = "Handheld"
-        ARIYAN_A9X[10] = "WIFI"
-        ARIYAN_A9X[11] = "WIFI"
-        ARIYAN_A9X[12] = 1610
-        ARIYAN_A9X[13] = 720
-        ARIYAN_A9X[14] = "272"
-        ARIYAN_A9X[15] = "ARM64 FP ASIMD AES | 5606 | 8"
-        ARIYAN_A9X[16] = 7659
-        ARIYAN_A9X[17] = "Adreno (TM) 610"
-        ARIYAN_A9X[18] = "OpenGL ES 3.2 V@0615.98 (GIT@0c393b63cf, I94e2bd5684, 1746191168) (Date:05/02/25)"
-        ARIYAN_A9X[19] = rand_ad_id
-        ARIYAN_A9X[20] = rand_ip
-        ARIYAN_A9X[21] = "en"
-        ARIYAN_A9X[22] = str(open_id)
-        ARIYAN_A9X[23] = "4"
-        ARIYAN_A9X[24] = "Handheld"
-        ARIYAN_A9X[25] = chosen_device
-        ARIYAN_A9X[26] = "IND"
-        ARIYAN_A9X[29] = str(access_token)
-        ARIYAN_A9X[30] = 1
-        ARIYAN_A9X[41] = "WIFI"
-        ARIYAN_A9X[42] = "WIFI"
-        ARIYAN_A9X[57] = "7428b253defc164018c604a1ebbfebdf"
-        ARIYAN_A9X[60] = 105308
-        ARIYAN_A9X[61] = 71063
-        ARIYAN_A9X[62] = 2425
-        ARIYAN_A9X[64] = 71191
-        ARIYAN_A9X[65] = 105308
-        ARIYAN_A9X[66] = 71191
-        ARIYAN_A9X[67] = 105308
-        ARIYAN_A9X[73] = 3
-        ARIYAN_A9X[74] = "/data/app/~~TLO6Vcw_gTgruDm7-RlXBw==/com.garena.game.ffi-xLdrCd1_-yHt8gZWu5hoYw==/lib/arm64"
-        ARIYAN_A9X[76] = 3
-        ARIYAN_A9X[77] = "dd9d4c174e0472d34b7fd34bd5924bc9|/data/app/~~TLO6Vcw_gTgruDm7-RlXBw==/com.garena.game.ffi-xLdrCd1_-yHt8gZWu5hoYw==/base.apk"
-        ARIYAN_A9X[78] = 3
-        ARIYAN_A9X[79] = 2
-        ARIYAN_A9X[81] = "64"
-        ARIYAN_A9X[83] = "2019121269"
-        ARIYAN_A9X[86] = "OpenGLES2"
-        ARIYAN_A9X[87] = 4095
-        ARIYAN_A9X[88] = 4
-        ARIYAN_A9X[92] = 23280
-        ARIYAN_A9X[93] = "android"
-        ARIYAN_A9X[94] = "KqsHT0cG8J6T3KEYS5LdBYzcF7/3nDqu2jkhBqo5qOU5dHm1PoLlrhou3p5Rei7YKosANKYYDfUDguXUGUyDaZPlgPtHI8h/8YUY6YVDwfkg1fQf"
-        ARIYAN_A9X[95] = 111207
-        ARIYAN_A9X[96] = '{"cur_rate":[60,90,120],"support_etc2":false}'
-        ARIYAN_A9X[97] = 1
-        ARIYAN_A9X[99] = "4"
-        ARIYAN_A9X[100] = "4"
-        ARIYAN_A9X[104] = 35985
-        ARIYAN_A9X[105] = 1
-        ARIYAN_A9X[106] = "https://dl-tata.freefireind.in/live/ABHotUpdates/|https://core-tata.freefireind.in/live/ABHotUpdates/|ac2c27398b1d5d95a4b6b6e04fa94066"
-        ARIYAN_A9X[107] = "1.1686d744a88f55b9"
+        ver = str(client_version or "1.134.14")
+        P = {
+            3: ts_str,
+            4: "free fire",
+            5: 1,
+            7: ver,
+            8: "Android OS 14 / API-34 (UP1A.231005.007/E156BXXS6AYD4)",
+            9: "Handheld",
+            10: "airtel",
+            11: "CarrierDataNetwork",
+            12: 2340,
+            13: 1080,
+            14: "295",
+            15: "ARM64 FP ASIMD AES | 2200 | 8",
+            16: 5586,
+            17: "Mali-G57 MC2",
+            18: "OpenGL ES 3.2 v1.r38p1",
+            19: (dev or {}).get("unique_device_id") or f"Google|{uuid.uuid4()}",
+            20: (dev or {}).get("client_ip") or _random_ip("IND"),
+            21: "en",
+            22: str(open_id),
+            23: "4",
+            24: "Handheld",
+            25: "samsung SM-A155F",
+            26: "IND",
+            29: str(access_token),
+            30: 1,
+            41: "airtel",
+            42: "4G",
+            57: "7428b253defc164018c604a1ebbfebdf",
+            60: 108009,
+            61: 3859,
+            62: 5023,
+            64: 3987,
+            65: 108009,
+            66: 3987,
+            67: 108009,
+            70: 4,
+            73: 3,
+            74: "/data/app/~~OlJmIW-Yzl-44x2WnJP4Nw==/com.garena.game.ffi-_eDk_pQQMiFk1YUeqwJBvQ==/lib/arm64",
+            76: 3,
+            77: ("dd9d4c174e0472d34b7fd34bd5924bc9|/data/app/~~OlJmIW-Yzl-44x2WnJP4Nw==/"
+                 "com.garena.game.ffi-_eDk_pQQMiFk1YUeqwJBvQ==/base.apk"),
+            78: 3,
+            79: 2,
+            81: "64",
+            83: "2019121269",
+            85: 3,
+            86: "OpenGLES2",
+            87: 8191,
+            88: 4,
+            90: "Coimbatore",
+            91: "TN",
+            92: 9570,
+            93: "android",
+            94: ("KqsHT54jON6bxITmlrRyOrXWBqKqZ4BoqPzT/mhtriAfRt2dt7gC8pnAJfj11alcEUA5sD8BshSY"
+                 "QhxXT9RFmU6YzcI1FKK4MwxJcF4+kvelPD1H"),
+            95: 111207,
+            96: '{"cur_rate":null,"support_etc2":false}',
+            97: 1,
+            99: "4",
+            100: "4",
+            104: 11921,
+            105: 1,
+            106: ("https://dl-tata.freefireind.in/live/ABHotUpdates/"
+                  "|https://core-tata.freefireind.in/live/ABHotUpdates/"
+                  "|dff941d41e6e3a9e76f05ed71fdc8d87"),
+            107: "1.6168622e0868ddbd",
+        }
     else:
-        ARIYAN_A9X[3] = ts_str
-        ARIYAN_A9X[4] = "free fire"
-        ARIYAN_A9X[5] = 1
-        ARIYAN_A9X[7] = str(client_ver or "1.132.21")
-        ARIYAN_A9X[8] = chosen_os
-        ARIYAN_A9X[9] = "Handheld"
-        ARIYAN_A9X[10] = "WIFI"
-        ARIYAN_A9X[11] = "WIFI"
-        ARIYAN_A9X[12] = 1610
-        ARIYAN_A9X[13] = 720
-        ARIYAN_A9X[14] = "272"
-        ARIYAN_A9X[15] = "ARM64 FP ASIMD AES | 5606 | 8"
-        ARIYAN_A9X[16] = 7659
-        ARIYAN_A9X[17] = "Adreno (TM) 610"
-        ARIYAN_A9X[18] = "OpenGL ES 3.2 V@0615.98 (GIT@0c393b63cf, I94e2bd5684, 1746191168) (Date:05/02/25)"
-        ARIYAN_A9X[19] = rand_ad_id
-        ARIYAN_A9X[20] = rand_ip
-        ARIYAN_A9X[21] = "en"
-        ARIYAN_A9X[22] = str(open_id)
-        ARIYAN_A9X[23] = "4"
-        ARIYAN_A9X[24] = "Handheld"
-        ARIYAN_A9X[25] = chosen_device
-        ARIYAN_A9X[26] = "BD"
-        ARIYAN_A9X[29] = str(access_token)
-        ARIYAN_A9X[30] = 1
-        ARIYAN_A9X[41] = "WIFI"
-        ARIYAN_A9X[42] = "WIFI"
-        ARIYAN_A9X[57] = "7428b253defc164018c604a1ebbfebdf"
-        ARIYAN_A9X[60] = 105308
-        ARIYAN_A9X[61] = 71075
-        ARIYAN_A9X[62] = 2425
-        ARIYAN_A9X[64] = 71203
-        ARIYAN_A9X[65] = 105308
-        ARIYAN_A9X[66] = 71203
-        ARIYAN_A9X[67] = 105308
-        ARIYAN_A9X[73] = 2
-        ARIYAN_A9X[74] = "/data/app/~~vedwAbbHwtiShSYZg7WYSg==/com.dts.freefireth-wUl0d9zHDdl9ByuesHW2xQ==/lib/arm64"
-        ARIYAN_A9X[76] = 1
-        ARIYAN_A9X[77] = "b8e0cd5e295eee42f5860d3c86e483dd|/data/app/~~vedwAbbHwtiShSYZg7WYSg==/com.dts.freefireth-wUl0d9zHDdl9ByuesHW2xQ==/base.apk"
-        ARIYAN_A9X[78] = 3
-        ARIYAN_A9X[79] = 2
-        ARIYAN_A9X[81] = "64"
-        ARIYAN_A9X[83] = "2019121229"
-        ARIYAN_A9X[85] = 3
-        ARIYAN_A9X[86] = "OpenGLES2"
-        ARIYAN_A9X[87] = 4095
-        ARIYAN_A9X[88] = 4
-        ARIYAN_A9X[92] = 10123
-        ARIYAN_A9X[93] = "android"
-        ARIYAN_A9X[94] = "KqsHT/JBfwCTDMrgzKaDGNvGCbzfv1uZ2UygUeRU+Tgdrz78N42mIyaTLaKXIJ2Wx1WsVrUvLhxBcq2OO0dMoVwxYeruFFxb/8ByahXQZzVgE5Vq"
-        ARIYAN_A9X[95] = 111207
-        ARIYAN_A9X[96] = '{"cur_rate":[60,90,120],"support_etc2":false}'
-        ARIYAN_A9X[97] = 1
-        ARIYAN_A9X[99] = "4"
-        ARIYAN_A9X[100] = "4"
-        ARIYAN_A9X[102] = bytes.fromhex("43014246555d055663")
-        ARIYAN_A9X[103] = 1
-        ARIYAN_A9X[104] = 49863
-        ARIYAN_A9X[105] = 1
-        ARIYAN_A9X[106] = "https://dl-bs.ggpolarbear.com/live/ABHotUpdates/|https://core-bs.ggpolarbear.com/live/ABHotUpdates/|ac2c27398b1d5d95a4b6b6e04fa94066"
-        ARIYAN_A9X[107] = "1.7808b26c4b1c200c"
-
-    return ARIYAN_A9X
-
-async def get_payload(access_token, open_id, platform, version,
-                      lang_code="en", region="ID", uid_hint=None):
-    _, server_time_str = await get_server_time_async()
-    reg = str(region or "BD").upper()
-    dev = get_device_for_account(str(uid_hint or open_id))
-    rand_ip = dev.get("client_ip") or _mini_random_ip(reg)
-    rand_ad_id = dev.get("unique_device_id") or f"Google|{uuid.uuid4()}"
-    ARIYAN_A9X = _build_ariyan_login_dict(
-        access_token, open_id, server_time_str, rand_ad_id, rand_ip,
-        region=reg, client_ver=version,
-    )
-    enc_payload = bytes.fromhex(encrypt_aes(create_proto(ARIYAN_A9X).hex()))
-    return enc_payload, enc_payload
+        ver = str(client_version or "1.132.21")
+        P = {
+            3: ts_str,
+            4: "free fire",
+            5: 1,
+            7: ver,
+            8: "Android OS 15 / API-35 (HONORLGN-L42/9.0.0.226C636E10R2P2)",
+            9: "Handheld",
+            10: "airtel",
+            11: "CarrierDataNetwork",
+            12: 1610,
+            13: 720,
+            14: "272",
+            15: "ARM64 FP ASIMD AES | 5606 | 8",
+            16: 7659,
+            17: "Adreno (TM) 610",
+            18: "OpenGL ES 3.2 V@0615.98 (GIT@0c393b63cf, I94e2bd5684, 1746191168) (Date:05/02/25)",
+            19: (dev or {}).get("unique_device_id") or f"Google|{uuid.uuid4()}",
+            20: (dev or {}).get("client_ip") or _random_ip("BD"),
+            21: "en",
+            22: str(open_id),
+            23: "8",
+            24: "Handheld",
+            25: "HONOR LGN-LX2",
+            26: "BD",
+            29: str(access_token),
+            30: 1,
+            41: "airtel",
+            42: "2G",
+            57: "7428b253defc164018c604a1ebbfebdf",
+            60: 105308,
+            61: 77339,
+            62: 2425,
+            64: 77467,
+            65: 105308,
+            66: 77467,
+            67: 105308,
+            73: 2,
+            74: "/data/app/~~vedwAbbHwtiShSYZg7WYSg==/com.dts.freefireth-wUl0d9zHDdl9ByuesHW2xQ==/lib/arm64",
+            76: 1,
+            77: ("b8e0cd5e295eee42f5860d3c86e483dd|/data/app/~~vedwAbbHwtiShSYZg7WYSg==/"
+                 "com.dts.freefireth-wUl0d9zHDdl9ByuesHW2xQ==/base.apk"),
+            78: 3,
+            79: 2,
+            81: "64",
+            83: "2019121229",
+            85: 3,
+            86: "OpenGLES2",
+            87: 4095,
+            88: 8,
+            90: "Dhaka",
+            91: "C",
+            92: 8275,
+            93: "android",
+            94: ("KqsHTykz1XBsfccARJSxYfdKw6dK6AInm/WiC1b9HlKGY07MKTY1Ox4IlqPSh0HL7zhh8rOXQaA5iQO8"
+                 "RQnaFYqWqVMogItwQCHAtpYtwIyhWJzQ"),
+            95: 111207,
+            96: '{"cur_rate":[60,90,120],"support_etc2":false}',
+            97: 1,
+            99: "4",
+            100: "4",
+            102: bytes.fromhex("4a00124f025c0f0231"),
+            103: 1,
+            104: 44246,
+            105: 1,
+            106: ("https://dl-bs.ggpolarbear.com/live/ABHotUpdates/"
+                  "|https://core-bs.ggpolarbear.com/live/ABHotUpdates/"
+                  "|ac2c27398b1d5d95a4b6b6e04fa94066"),
+            107: "1.7808b26c4b1c200c",
+        }
 
     if platform is not None and str(platform).isdigit():
         P[23] = str(int(platform))
